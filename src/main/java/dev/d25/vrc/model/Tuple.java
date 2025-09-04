@@ -1,4 +1,4 @@
-package dev.d25.model;
+package dev.d25.vrc.model;
 
 import java.util.Objects;
 
