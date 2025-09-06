@@ -1,0 +1,5 @@
+{
+  "objectUidHeaders" : [ "ObjectUid" ],
+  "warningHeaders" : [ "Text", "Текст", "Предупреждение" ],
+  "justificationHeaders" : [ "Обоснование", "Комментарий" ]
+}
