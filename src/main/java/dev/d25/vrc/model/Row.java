@@ -2,6 +2,7 @@ package dev.d25.vrc.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Objects;
 import java.util.UUID;
@@ -10,7 +11,8 @@ import java.util.UUID;
 @AllArgsConstructor
 public class Row {
     private final Tuple<UUID, String> key;
-    private final String value;
+    @Setter
+    private String value;
 
     @Override
     public String toString() {
