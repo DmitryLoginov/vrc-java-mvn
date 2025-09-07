@@ -14,7 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
-public class Csv {
+public class Csv implements File {
     @Getter
     private final Set<Row> data;
 
@@ -46,6 +46,7 @@ public class Csv {
         data = new HashSet<>();
 
         for (CSVRecord record : records.stream().skip(1).toList()) {
+            // TODO: check incorrect guid format
             UUID guid = UUID.fromString(record.get(guidColumn));
             String text = record.get(textColumn);
             String value = hasJustificationColumn
