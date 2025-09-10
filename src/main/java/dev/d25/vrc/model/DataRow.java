@@ -9,14 +9,16 @@ import java.util.UUID;
 
 @Getter
 @AllArgsConstructor
-public class Row {
-    private final Tuple<UUID, String> key;
+public class DataRow {
+    private String[] originalData;
+    private long originalRowIndex;
+    private final CompositeKey<UUID, String> key;
     @Setter
-    private String value;
+    private String lookupValue;
 
     @Override
     public String toString() {
-        return key.toString() + " : " + value;
+        return key.toString() + " : " + lookupValue;
     }
 
     @Override
@@ -30,7 +32,7 @@ public class Row {
         if (obj == null) return false;
         if (this.getClass() != obj.getClass()) return false;
 
-        Row other = (Row) obj;
+        DataRow other = (DataRow) obj;
 
         return Objects.equals(other.key, this.key);
     }
