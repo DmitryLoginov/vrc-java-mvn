@@ -14,23 +14,25 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
-public class Csv implements File {
+public class CsvWrapper implements FileWrapper {
     @Getter
-    private final Set<Row> data;
+    private final HeaderRow header;
+    @Getter
+    private final Set<DataRow> data;
 
-    public Csv(String filePath, boolean hasJustificationColumn) throws IOException {
+    public CsvWrapper(String filePath, boolean hasLookupColumn) throws IOException {
         CSVParser parser = CSVFormat.DEFAULT.builder()
                 .setDelimiter(';')
                 .get()
                 .parse(Files.newBufferedReader(Path.of(filePath)));
 
         List<CSVRecord> records = parser.getRecords();
-        String[] header = records.getFirst().values();
-        int guidColumn = ArrayUtils.indexOf(header,
+        String[] headerRecord = records.getFirst().values();
+        int guidColumn = ArrayUtils.indexOf(headerRecord,
                 item -> ArrayUtils.contains(ConfigService.getConfig().getObjectUidHeaders(), item));
-        int textColumn = ArrayUtils.indexOf(header,
+        int textColumn = ArrayUtils.indexOf(headerRecord,
                 item -> ArrayUtils.contains(ConfigService.getConfig().getWarningHeaders(), item));
-        int justificationColumn = ArrayUtils.indexOf(header,
+        int lookupColumn = ArrayUtils.indexOf(headerRecord,
                 item -> ArrayUtils.contains(ConfigService.getConfig().getJustificationHeaders(), item));
 
         if (guidColumn == -1) {
@@ -39,9 +41,11 @@ public class Csv implements File {
         if (textColumn == -1) {
             throw new ColumnNotFoundException("Не найден столбец с текстом предупреждения");
         }
-        if (hasJustificationColumn && justificationColumn == -1) {
+        if (hasLookupColumn && lookupColumn == -1) {
             throw new ColumnNotFoundException("Не найден столбец с обоснованием");
         }
+
+        header = new HeaderRow(headerRecord, 0);
 
         data = new HashSet<>();
 
@@ -49,17 +53,18 @@ public class Csv implements File {
             // TODO: check incorrect guid format
             UUID guid = UUID.fromString(record.get(guidColumn));
             String text = record.get(textColumn);
-            String value = hasJustificationColumn
-                    ? record.get(justificationColumn)
+            String value = hasLookupColumn
+                    ? record.get(lookupColumn)
                     : null;
 
-            if (hasJustificationColumn && StringUtils.isNullOrEmpty(value)) {
+            if (hasLookupColumn && StringUtils.isNullOrEmpty(value)) {
                 continue;
             }
 
-            Row row = new Row(new Tuple<>(guid, text), value);
+            DataRow dataRow = new DataRow(record.values(), record.getRecordNumber(),
+                    new CompositeKey<>(guid, text), value);
 
-            data.add(row);
+            data.add(dataRow);
         }
     }
 }

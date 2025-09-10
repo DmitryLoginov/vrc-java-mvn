@@ -15,7 +15,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 // TODO: base class for File
-class CsvTest {
+class CsvWrapperTest {
     @BeforeAll
     static void initConfig() {
         ConfigService.initialize();
@@ -47,13 +47,13 @@ class CsvTest {
                 writer.write(sb.toString());
             }
 
-            Set<Row> rowSet = new HashSet<>();
-            rowSet.add(new Row(new Tuple<>(randomObjectUid1, "t"), null));
-            rowSet.add(new Row(new Tuple<>(randomObjectUid2, "t"), null));
+            Set<DataRow> dataRowSet = new HashSet<>();
+            dataRowSet.add(new DataRow(new CompositeKey<>(randomObjectUid1, "t"), null));
+            dataRowSet.add(new DataRow(new CompositeKey<>(randomObjectUid2, "t"), null));
 
-            Csv csv = new Csv(testFile.getPath(), false);
+            CsvWrapper csv = new CsvWrapper(testFile.getPath(), false);
 
-            assertIterableEquals(rowSet, csv.getData(), "Коллекции не равны");
+            assertIterableEquals(dataRowSet, csv.getData(), "Коллекции не равны");
 
         } catch (IOException e) {
             e.printStackTrace();

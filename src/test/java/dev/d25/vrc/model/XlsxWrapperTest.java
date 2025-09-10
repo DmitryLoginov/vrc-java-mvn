@@ -16,7 +16,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class XlsxTest {
+class XlsxWrapperTest {
     @BeforeAll
     static void initConfig() {
         ConfigService.initialize();
@@ -73,13 +73,13 @@ class XlsxTest {
                 }
             }
 
-            Set<Row> rowSet = new HashSet<>();
-            rowSet.add(new Row(new Tuple<>(randomObjectUid1, "t"), null));
-            rowSet.add(new Row(new Tuple<>(randomObjectUid2, "t"), null));
+            Set<DataRow> dataRowSet = new HashSet<>();
+            dataRowSet.add(new DataRow(new CompositeKey<>(randomObjectUid1, "t"), null));
+            dataRowSet.add(new DataRow(new CompositeKey<>(randomObjectUid2, "t"), null));
 
-            Xlsx xlsx = new Xlsx(testFile.getPath(), false);
+            XlsxWrapper xlsx = new XlsxWrapper(testFile.getPath(), false);
 
-            assertIterableEquals(rowSet, xlsx.getData(), "Коллекции не равны");
+            assertIterableEquals(dataRowSet, xlsx.getData(), "Коллекции не равны");
 
         } catch (IOException e) {
             e.printStackTrace();
