@@ -4,6 +4,7 @@ import dev.d25.vrc.config.ConfigService;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
@@ -22,9 +23,9 @@ class CsvWrapperTest {
     }
 
     @Test
-    void shouldLoadCsvFile() {
+    void shouldLoadCsvFileWithoutLookupValue() {
         try {
-            java.io.File testFile = java.io.File.createTempFile("test", ".csv");
+            File testFile = File.createTempFile("test", ".csv");
             testFile.deleteOnExit();
 
             StringBuilder sb = new StringBuilder();
@@ -48,8 +49,10 @@ class CsvWrapperTest {
             }
 
             Set<DataRow> dataRowSet = new HashSet<>();
-            dataRowSet.add(new DataRow(new CompositeKey<>(randomObjectUid1, "t"), null));
-            dataRowSet.add(new DataRow(new CompositeKey<>(randomObjectUid2, "t"), null));
+            dataRowSet.add(new DataRow(null, 1,
+                    new CompositeKey<>(randomObjectUid1, "t"), null));
+            dataRowSet.add(new DataRow(null, 2,
+                    new CompositeKey<>(randomObjectUid2, "t"), null));
 
             CsvWrapper csv = new CsvWrapper(testFile.getPath(), false);
 

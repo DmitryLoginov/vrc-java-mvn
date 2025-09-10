@@ -2,12 +2,14 @@ package dev.d25.vrc.model;
 
 import dev.d25.vrc.config.ConfigService;
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.HashSet;
@@ -23,9 +25,9 @@ class XlsxWrapperTest {
     }
 
     @Test
-    void shouldLoadXlsxFile() {
+    void shouldLoadXlsxFileWithoutLookupValue() {
         try {
-            java.io.File testFile = java.io.File.createTempFile("test", ".xlsx");
+            File testFile = File.createTempFile("test", ".xlsx");
             testFile.deleteOnExit();
 
             StringBuilder sb = new StringBuilder();
@@ -59,7 +61,7 @@ class XlsxWrapperTest {
                     // Разбиваем строку на значения
                     String[] values = line.split(";", -1); // -1 сохраняет пустые значения в конце
 
-                    org.apache.poi.ss.usermodel.Row row = sheet.createRow(rowNum++);
+                    Row row = sheet.createRow(rowNum++);
 
                     for (int i = 0; i < values.length; i++) {
                         Cell cell = row.createCell(i);
@@ -74,8 +76,10 @@ class XlsxWrapperTest {
             }
 
             Set<DataRow> dataRowSet = new HashSet<>();
-            dataRowSet.add(new DataRow(new CompositeKey<>(randomObjectUid1, "t"), null));
-            dataRowSet.add(new DataRow(new CompositeKey<>(randomObjectUid2, "t"), null));
+            dataRowSet.add(new DataRow(null, 1,
+                    new CompositeKey<>(randomObjectUid1, "t"), null));
+            dataRowSet.add(new DataRow(null, 2,
+                    new CompositeKey<>(randomObjectUid2, "t"), null));
 
             XlsxWrapper xlsx = new XlsxWrapper(testFile.getPath(), false);
 
