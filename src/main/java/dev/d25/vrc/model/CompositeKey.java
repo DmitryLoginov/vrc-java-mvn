@@ -2,6 +2,13 @@ package dev.d25.vrc.model;
 
 import java.util.Objects;
 
+/**
+ * Класс для хранения ключа, состоящего из пары значений.
+ * @param value1 Первое значение
+ * @param value2 Второе значение
+ * @param <T1> Тип первого значения
+ * @param <T2> Тип второго значения
+ */
 public record CompositeKey<T1, T2>(T1 value1, T2 value2) {
 
     @Override

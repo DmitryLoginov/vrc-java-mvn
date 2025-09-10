@@ -7,6 +7,9 @@ import lombok.Setter;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Класс для хранения строки с данными.
+ */
 @Getter
 @AllArgsConstructor
 public class DataRow {
