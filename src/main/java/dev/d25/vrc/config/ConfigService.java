@@ -1,7 +1,8 @@
 package dev.d25.vrc.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.d25.vrc.exception.LoadConfigException;
+import dev.d25.vrc.exception.ConfigLoadException;
+import dev.d25.vrc.exception.ConfigNotInitializedException;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
@@ -16,7 +17,7 @@ public final class ConfigService {
     private static boolean initialized = false;
 
     // TODO: exceptions
-    public static void initialize() throws IllegalStateException, LoadConfigException {
+    public static void initialize() throws IllegalStateException, ConfigLoadException {
         if (initialized) {
             throw new IllegalStateException("Config already initialized");
         }
@@ -40,7 +41,7 @@ public final class ConfigService {
                 }
             }
         } catch (IOException exception) {
-            throw new LoadConfigException("Failed to load config file", exception);
+            throw new ConfigLoadException("Failed to load config file", exception);
         }
 
         initialized = true;
@@ -53,9 +54,9 @@ public final class ConfigService {
                 .writeValue(new File("config.json"), config);
     }
 
-    public static Config getConfig() throws IllegalStateException {
+    public static Config getConfig() throws ConfigNotInitializedException {
         if (!initialized) {
-            throw new IllegalStateException("Config not initialized");
+            throw new ConfigNotInitializedException("Config not initialized");
         }
         return config;
     }
