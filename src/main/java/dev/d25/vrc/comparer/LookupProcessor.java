@@ -4,6 +4,7 @@ import dev.d25.vrc.model.FileWrapper;
 import dev.d25.vrc.model.DataRow;
 import dev.d25.vrc.util.StringUtils;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -29,6 +30,12 @@ public final class LookupProcessor {
             }
 
             dataRow.setLookupValue(just);
+        }
+    }
+
+    public static void lookup(FileWrapper base, List<FileWrapper> references) {
+        for (FileWrapper reference : references) {
+            lookup(base, reference);
         }
     }
 }
